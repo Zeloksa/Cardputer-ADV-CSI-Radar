@@ -422,7 +422,6 @@ The manual is stored inside the firmware and remains available without internet 
 ### 🌐 Web-Terminal Security & Mobile Interface
 
 - **PIN Authentication:** Added a temporary five-digit numeric PIN to protect Web UI access and remote control commands.
-- **Dynamic PIN Generation:** A new access PIN is generated each time the Web-Terminal is enabled using `[D]`.
 - **Large PIN Display:** Increased PIN visibility on the Cardputer screen.
 - **Mobile Numeric Keypad:** Added a dedicated on-screen numeric keypad, larger input field, and step-by-step connection instructions.
 - **Remote Control Fixes:** Fixed unresponsive mode-switching buttons and calibration controls in modern browsers.
@@ -461,35 +460,6 @@ The manual is stored inside the firmware and remains available without internet 
 - Added explanations for network statistics, processing counters, and motion indicators.
 - Updated connection instructions, error messages, and operating status indicators.
 - Updated firmware and Web-Terminal version labels to V2.1.
-
----
-
-## 📦 V2.0 Changelog
-
-### 🚀 RF Injector & Networking (Core 0)
-
-- **LAN-First Hybrid Injection Engine:** Added RFC-compliant `lan_dns_query` targeting the local gateway (`:53` and UDP `:33434..33437`).
-- **Adaptive Rate Control:** Introduced dynamic `ping_delay` (`2..10ms`) with 4-tick socket draining to reduce lwIP mutex contention.
-- **Non-Blocking Wi-Fi Watchdog:** Added automatic background reconnection after router interruptions.
-
-### 🛡️ Guard Security System (`STATE_GUARD`)
-
-- **New 4th Main Menu Mode:** Added Guard Mode with a custom procedural vector shield HUD.
-- **Silent Stealth Operation:** Muted the hardware speaker during Guard calibration, monitoring, and motion alerts.
-- **18s Exit Grace Calibration:** 9s exit countdown (`LEAVE!`) + 6s baseline training + 3s noise floor and subcarrier quality profiling.
-- **Screen Auto-Sleep & Wake Key Swallowing:** Display turns off after 15s idle. The wake keypress is ignored by the controls to prevent accidental commands.
-- **Leaky Integrator & Room Area ($m^2$) Scaling:** Addressed through-wall false promotions ("7-second neighbor bug"). Added `AUTO` polygon area calculation and 10 manual presets (`2..45 m²`) via `[A]` and Web UI.
-- **AGC Spike Rejector & Subcarrier Quality Mask:** Suppresses common-mode router Tx-power jumps and down-weights noisy subcarriers during calibration.
-- **Live Coherence Bar & Confidence `%`:** Added real-time `0–100%` in-room energy bar on both the Cardputer HUD and Web UI, plus per-event confidence percentages (`WALL? 92%`, `IN-ROOM 96%`, `TAMPER 100%`).
-- **Rain Mode (`[W]`) & IMU Tamper (`[M]`):** Added dielectric drift compensation for heavy rain and 8Hz 3D accelerometer/gyroscope anti-tamper monitoring.
-- **NVS Event Logger, Offline RTC & CSV Export:** 32-event coalesced ring buffer in NVS Flash, manual `[T]` clock, automatic browser time sync, threat filter `[F]`, and one-click `.CSV` export.
-
-### 💾 NVS Persistence, Zero-Heap & CPU Optimizations (Core 1)
-
-- **Full NVS Storage for 2D & SLAM:** Room polygons (`map_nvs`) and all 21 2D spatial profiles (`sp2d_nvs`) persist across reboots. Fixed an `[ESC]` bug that previously cleared mapped points.
-- **Room Map Integration in Guard Web UI:** View mapped room polygons, wall dimensions, and estimated area directly inside the Guard Web-Terminal, or start/stop room mapping without leaving Guard Mode.
-- **Heap Fragmentation Improvements:** Introduced static `snprintf` buffers (`json_buf`, `log_buf`) and `pollBusy` request gating in JS.
-- **Math & Rendering Optimizations:** Moved 32-subcarrier 2D projection to the 25Hz timer, added a 46-point trigonometric LUT in `draw1DMode()`, and expanded the on-device Manual `[I]` to 6 pages.
 
 ---
 
