@@ -422,7 +422,6 @@ The manual is stored inside the firmware and remains available without internet 
 ### 🌐 Web-Terminal Security & Mobile Interface
 
 - **PIN Authentication:** Added a temporary five-digit numeric PIN to protect Web UI access and remote control commands.
-- **Large PIN Display:** Increased PIN visibility on the Cardputer screen.
 - **Mobile Numeric Keypad:** Added a dedicated on-screen numeric keypad, larger input field, and step-by-step connection instructions.
 - **Remote Control Fixes:** Fixed unresponsive mode-switching buttons and calibration controls in modern browsers.
 - **Command Feedback:** Added visible error messages when a requested operation cannot be completed.
