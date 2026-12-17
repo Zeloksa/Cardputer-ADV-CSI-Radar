@@ -1,30 +1,31 @@
-![Version](https://img.shields.io/badge/Version-2.1-blue)
+![Version](https://img.shields.io/badge/Version-2.1.1-blue)
 ![Hardware](https://img.shields.io/badge/Hardware-Cardputer%20%7C%20ADV-orange)
 ![Platform](https://img.shields.io/badge/Platform-M5Stack-red)
 ![License](https://img.shields.io/badge/License-Proprietary-gray)
 [![Boosty](https://img.shields.io/badge/Support-Boosty-orange)](https://boosty.to/zeloksa)
 
-# 📡 WiFi CSI Radar (V2.1)
+# 📡 WiFi CSI Radar (V2.1.1)
 
-**Radar V2.1** is a Wi-Fi CSI (Channel State Information) sensing and security system built for the **M5Stack Cardputer** and **Cardputer ADV** (ESP32-S3). By analyzing multipath radio-wave reflections and Fresnel zone distortions across 16 to 32 OFDM subcarriers, it detects movement and changes in spatial presence inside rooms and through adjacent walls.
+**Radar V2.1.1** is a Wi-Fi CSI (Channel State Information) sensing and security system built for the **M5Stack Cardputer** and **Cardputer ADV** (ESP32-S3). By analyzing multipath radio-wave reflections and Fresnel zone distortions across 16 to 32 OFDM subcarriers, it detects movement and changes in spatial presence inside rooms and through adjacent walls.
 
 The firmware supports real-time motion detection, room mapping, experimental 2D spatial tracking, silent security monitoring, and remote control through a built-in Web UI.
 
 No external antennas, cameras, or additional sensors are required.
 
-**V2.1** introduces CSI reception monitoring, improved calibration reliability, adaptive network traffic, Web UI authentication, live diagnostics, and several improvements for long-term unattended operation.
+**V2.1.1** improves Wi-Fi compatibility by adding an alternative ESP-IDF connection method with automatic fallback. The Web UI also remembers your login during the current browser tab session, so refreshing the page no longer requires entering the PIN again.
 
 [![Flash via M5Burner](https://img.shields.io/badge/Flash%20Firmware-M5Burner-red?style=for-the-badge)](https://burner.m5stack.com/)
 [![Support](https://img.shields.io/badge/Support-Boosty-orange?style=for-the-badge)](https://boosty.to/zeloksa)
 
 > [!IMPORTANT]
 > **Source Code Status:** This project is proprietary. The source code is private.  
-> **Distribution:** Precompiled firmware available through **[M5Burner Web Flasher](https://burner.m5stack.com/)** and **GitHub Releases**.
+> **Distribution:** Precompiled firmware available through **[M5Burner Web Flasher](https://burner.m5stack.com/)** and **[GitHub Releases](https://github.com/Zeloksa/Cardputer-ADV-CSI-Radar/releases)**.
 
 ---
 
 ## ⚡ Technical Highlights
 
+- **Dual Wi-Fi Connection Methods (Arduino / ESP-IDF):** Automatic fallback between two Wi-Fi connection methods. If one fails, the device restarts once and tries the other. The last successful method is remembered for future startups.
 - **LAN-First Autonomous Injector (Core 0):** Adaptive UDP traffic generation with local gateway priority, automatic rate adjustment, and reduced network activity during standby. Supports operation without internet access on compatible local networks.
 - **24/7 Non-Blocking Wi-Fi Watchdog:** Continuously monitors Wi-Fi connectivity and CSI availability. Automatically restores network communication, CSI capture, and Web UI operation after connection interruptions.
 - **1D Sensing Core (Core 1):** Features a Frozen Static Baseline paired with a dual-loop spatial-temporal filter (fast EMA vs. 25Hz isochronous slow envelope) and a linear-quadratic energy scale.
@@ -34,7 +35,7 @@ No external antennas, cameras, or additional sensors are required.
 - **Room Area ($m^2$) Scaling (`[A]`):** Adapts Guard Mode Fresnel thresholds to the selected room size (`AUTO` from the mapped 2D polygon or manual presets from `2m²` to `45m²`).
 - **Hybrid SLAM & 2D Spatial Tracking:** On-device room mapping, estimated wall dimensions, room area calculation, and 21 spatial reference profiles.
 - **NVS Flash Persistence:** Room polygons (`map_nvs`), 21 spatial 2D profiles (`sp2d_nvs`), Guard security logs, and area presets (`guard_nvs`) are retained across reboots.
-- **PIN-Protected Web-Terminal:** Local browser access using a temporary five-digit PIN displayed directly on the Cardputer. Includes live graphs, remote controls, diagnostics, room mapping, event history, and a built-in user manual.
+- **PIN-Protected Web-Terminal:** Local browser access using a temporary five-digit PIN displayed directly on the Cardputer. Includes session memory, live graphs, remote controls, diagnostics, room mapping, event history, and a built-in user manual.
 - **Memory & Rendering Optimizations:** Optimized Web UI telemetry (`handleData`, `handleLogs`), static JSON buffers, trigonometric LUT wave rendering, and reduced unnecessary Flash writes.
 
 ---
@@ -50,20 +51,20 @@ You can flash WiFi CSI Radar directly from your browser without installing any a
 1. Open **[burner.m5stack.com](https://burner.m5stack.com/)** using Google Chrome or Microsoft Edge.
 2. Connect your **M5Stack Cardputer** or **Cardputer ADV** to your computer using a USB-C data cable.
 3. Search for `WiFi CSI Radar` or `Zeloksa`.
-4. Select firmware version **V2.1**.
+4. Select firmware version **V2.1.1**.
 5. Start the flashing process and select your device's serial port when prompted.
 6. Wait for the installation to complete and restart the device.
 
 ### 📦 GitHub Releases (Manual Installation)
 
-Alternatively, download the firmware from the **Releases** section of this repository.
+Alternatively, download the firmware from the **[Releases](https://github.com/Zeloksa/Cardputer-ADV-CSI-Radar/releases/latest)** section of this repository.
 
 Two firmware variants are available:
 
 | File | Description |
 | :--- | :--- |
-| `WiFiCSIRadarV2.1.ino.bin` | Application firmware for compatible third-party launchers and existing partition layouts. |
-| `WiFiCSIRadarV2.1.ino.merged.bin` | Complete firmware image including the bootloader, partition table, and application. |
+| `.ino.bin` | Application firmware for M5Launcher and other compatible launchers with suitable partition layouts. |
+| `.ino.merged.bin` | Complete firmware image including the bootloader, partition table, and application. |
 
 > [!IMPORTANT]
 > Use a USB-C cable that supports data transfer. Charging-only cables cannot be used for firmware installation.
@@ -75,25 +76,57 @@ Two firmware variants are available:
 3. Wait for the connection to be established.
 4. Select your preferred operating mode from the Main Menu.
 
-Wi-Fi credentials are saved automatically and reused on subsequent boots.
+Wi-Fi credentials and the last successful connection method are saved automatically and reused on subsequent boots.
 
 Press `[I]` to open the built-in user manual or `[D]` inside a radar mode to access the Web-Terminal.
 
 > [!NOTE]
 > A 2.4 GHz Wi-Fi network is required. Internet access is optional. Actual CSI reception rates depend on your router, access point, and local network environment.
 
-### Updating from V2.0
+### 🔄 Automatic Wi-Fi Fallback
 
-After installing V2.1:
+Starting with **V2.1.1**, the firmware supports two Wi-Fi connection methods:
+
+- **Arduino** — Standard Wi-Fi connection method.
+- **ESP-IDF** — Alternative connection method for devices experiencing Wi-Fi initialization, scanning, or connection problems.
+
+If the current method fails, the Cardputer automatically restarts once and tries the alternative method.
+
+After a successful connection, the firmware remembers which method worked and uses it first on the next startup.
+
+Both methods support CSI reception, motion detection, room mapping, Guard Mode, automatic Wi-Fi recovery, and the Web-Terminal.
+
+> [!TIP]
+> If your Cardputer restarts automatically during Wi-Fi setup, let it finish. This is part of the automatic fallback process.
+>
+> If your network does not appear in the list, press `[M]` to enter its name (SSID) manually.
+
+### Updating from Previous Versions
+
+After installing V2.1.1:
 
 - Close any previously opened Web-Terminal tabs.
 - Reconnect using the new five-digit PIN.
+- Allow the automatic Wi-Fi fallback to complete if needed.
 - Recalibrate the radar before starting a new monitoring session.
-- Check the new diagnostic counters to verify CSI reception.
+- Check the diagnostic counters to verify CSI reception.
 
 ---
 
 ## 🕹 Controls & Hotkeys
+
+### 📶 Wi-Fi Startup Controls
+
+| Key | Action |
+| :--- | :--- |
+| **`[ A ]`** | Hold during startup to select the Arduino Wi-Fi connection method |
+| **`[ B ]`** | Hold during startup to select the ESP-IDF Wi-Fi connection method |
+| **`[ M ]`** | Hold during startup or press during Wi-Fi selection to enter the network name manually |
+| **`[ R ]`** | Rescan available Wi-Fi networks |
+| **`[ DEL ]`** | Hold during startup to clear saved Wi-Fi credentials and reboot |
+
+> [!NOTE]
+> Manual selection is optional. The firmware automatically chooses the last successful connection method and switches to the alternative if needed.
 
 ### 🌐 Global & Navigation Controls
 
@@ -136,12 +169,7 @@ No additional application is required.
 1. Open a radar mode on the Cardputer.
 2. Press **`[D]`** to enable the Web-Terminal.
 3. The Cardputer will display its local IP address and a temporary **5-digit WEB PIN**.
-4. Open your browser and type the displayed IP address.
-
-Example:
-
-`http://192.168.1.105`
-
+4. Open your browser and type the displayed IP address, for example `http://192.168.1.105`.
 5. Enter the five-digit PIN using the on-screen numeric keypad.
 6. Press **CONNECT**.
 
@@ -150,6 +178,24 @@ Press `[ESC]` or `[ENTER]` on the Cardputer to close the PIN screen without disc
 Press `[D]` again from the radar screen to disable web access.
 
 A new PIN is generated each time the Web-Terminal is enabled.
+
+### 🔐 Web UI Session Memory
+
+Starting with **V2.1.1**, the Web-Terminal remembers your login during the current browser tab session.
+
+Once connected, you can refresh the page without entering the PIN again, even if you have already closed the PIN screen on your Cardputer.
+
+You will need to enter the PIN again when:
+
+- Opening the Web-Terminal in a new browser session.
+- Restarting the Cardputer.
+- Disabling and re-enabling the Web-Terminal.
+- Clearing your browser's session data.
+
+The browser stores a temporary session key instead of your five-digit PIN.
+
+> [!TIP]
+> You can safely close the PIN screen on your Cardputer after connecting. Refreshing the same browser tab will keep you signed in while the session remains active.
 
 ### Available Web UI Functions
 
@@ -167,6 +213,7 @@ A new PIN is generated each time the Web-Terminal is enabled.
 - Automatic clock synchronization.
 - Live CSI reception and processing diagnostics.
 - Integrated **USER MANUAL** with eight expandable sections.
+- Automatic session restoration after refreshing the page.
 
 > [!TIP]
 > In Guard Mode, a blinking `[D] ENABLE WEB UI` message appears while the Web-Terminal is disabled. Press `[D]` to enable remote access. The message disappears once the Web-Terminal is running.
@@ -175,7 +222,7 @@ A new PIN is generated each time the Web-Terminal is enabled.
 
 ## 📊 Live Diagnostics
 
-V2.1 introduces additional diagnostic information at the top of the Web-Terminal.
+The Web-Terminal displays real-time network and processing statistics at the top of the page.
 
 Example:
 
@@ -360,7 +407,7 @@ All 21 profiles and noise masks are automatically saved to NVS Flash (`sp2d_nvs`
 
 ## 📚 Built-in User Manual
 
-The on-device manual has been expanded from 6 to **8 pages**.
+The on-device manual contains **8 pages**.
 
 Press `[I]` on the Cardputer to open it. Use `[,]` and `[/]` to navigate between pages.
 
@@ -385,12 +432,19 @@ The manual is stored inside the firmware and remains available without internet 
 
 | Problem | Solution |
 | :--- | :--- |
+| Wi-Fi scan fails or no networks appear | Allow the automatic fallback to complete. You can also hold `[B]` during startup to select ESP-IDF. |
+| Cardputer restarts during Wi-Fi setup | This is expected when switching between connection methods. Wait for the restart to complete. |
+| Wi-Fi network is missing from the list | Press `[M]` and enter the network name (SSID) manually. |
+| Unable to connect using ESP-IDF | Hold `[A]` during startup to try the Arduino connection method. |
+| Wi-Fi connection fails with both methods | Check your password, 2.4 GHz network availability, and router settings. |
 | Radar displays `NO CSI` | Check Wi-Fi reception, router availability, and network compatibility. |
 | Calibration displays `CAL FAILED` | Wait for CSI reception to recover and restart calibration. |
 | Hz stays around 10 | Check whether the radar is in `STANDBY` or `ACTIVE` mode. |
 | Hz remains low during active scanning | Compare `UDP TX`, `CSI RX`, and `DROP` in the Web-Terminal. Try another router or access point. |
 | Web UI does not open | Enable it with `[D]` and make sure both devices are connected to the same local network. |
 | PIN is rejected | Enter the current five-digit PIN displayed on the Cardputer, including leading zeros. |
+| Web UI asks for the PIN again after refreshing | Make sure browser session storage is enabled and the Web-Terminal has not been restarted. |
+| PIN screen was closed before signing in | Disable and re-enable the Web-Terminal using `[D]` to generate and display a new PIN. |
 | Web controls do not respond after updating | Close the old browser tab, reopen the device IP address, and sign in again. |
 | Too many `IN-ROOM` events | Adjust the room area preset using `[A]` and repeat calibration. |
 | Guard screen turns black | Normal auto-sleep behavior. Press any key to wake it. |
@@ -400,7 +454,28 @@ The manual is stored inside the firmware and remains available without internet 
 
 ---
 
-## 🆕 V2.1 Changelog
+## 🆕 V2.1.1 Changelog
+
+### 📶 Wi-Fi Compatibility & Connection Recovery
+
+- **Alternative Wi-Fi Connection Method:** Added ESP-IDF as an alternative to the standard Arduino Wi-Fi connection method.
+- **Automatic Fallback:** If the current method fails during Wi-Fi initialization, scanning, or connection, the device automatically restarts once and tries the alternative method.
+- **Connection Method Memory:** The last successful Wi-Fi connection method is saved and reused on future startups.
+- **Manual Wi-Fi Selection:** Hold `[A]` for Arduino or `[B]` for ESP-IDF during startup.
+- **Manual SSID Entry:** Added the option to enter a Wi-Fi network name manually using `[M]`.
+- **Wi-Fi Compatibility:** Fixed a startup issue that prevented some Cardputer devices from scanning available networks or connecting to Wi-Fi.
+
+### 🌐 Web-Terminal
+
+- **Session Memory:** Refreshing the Web UI no longer requires entering the five-digit PIN again during the same browser tab session.
+- **Automatic Session Restoration:** The Web UI restores your existing session after a page refresh or temporary connection interruption.
+- **Session Reset:** Disabling the Web-Terminal or restarting the Cardputer invalidates the previous session.
+
+🌸 Special thanks to [@woipia](https://github.com/woipia) for reporting the Wi-Fi issue and helping test the fix across multiple firmware builds.
+
+---
+
+## 📋 V2.1 Changelog
 
 ### 📡 CSI Reception & Calibration (Core 1)
 
@@ -466,17 +541,19 @@ The manual is stored inside the firmware and remains available without internet 
 
 If you find a bug or have an idea for the next release:
 
-1. Open the **Issues** tab at the top of this repository.
+1. Open the **[Issues](https://github.com/Zeloksa/Cardputer-ADV-CSI-Radar/issues)** tab at the top of this repository.
 2. Click **New Issue** and describe your setup.
 
 For troubleshooting, please include:
 
 - Cardputer model (Standard or ADV).
 - Firmware version.
+- Installation method (M5Burner, M5Launcher, or manual flashing).
 - Router or access point model.
+- Wi-Fi connection method (Arduino or ESP-IDF), if known.
 - Selected operating mode.
 - Room size and wall type, if relevant.
-- A screenshot of the Web-Terminal diagnostics.
+- A screenshot of the Web-Terminal diagnostics or a photo of the error screen.
 
 Please keep your Wi-Fi password and Web PIN out of screenshots.
 
